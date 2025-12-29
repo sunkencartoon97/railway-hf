@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page { size: A4; margin: 0; }
+        body { font-family: 'Helvetica', sans-serif; color: #1e293b; padding: 40px; }
+        
+        /* Header Section */
+        .header { border-bottom: 3px solid #f59e0b; padding-bottom: 20px; margin-bottom: 30px; }
+        .rail-logo { font-size: 24px; font-weight: bold; color: #3b82f6; text-transform: uppercase; }
+        .pnr-box { float: right; text-align: right; }
+        .pnr-label { font-size: 10px; color: #64748b; letter-spacing: 1px; }
+        .pnr-val { font-size: 20px; font-weight: bold; letter-spacing: 2px; }
+
+        /* Journey Info Grid */
+        .grid { width: 100%; margin-bottom: 30px; }
+        .grid td { vertical-align: top; padding-bottom: 15px; }
+        .label { font-size: 9px; color: #64748b; text-transform: uppercase; font-weight: bold; }
+        .value { font-size: 14px; font-weight: bold; color: #0f172a; }
+
+        /* Passenger Table */
+        table.passengers { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table.passengers th { text-align: left; background: #f1f5f9; padding: 8px; font-size: 10px; color: #475569; border-bottom: 2px solid #e2e8f0; }
+        table.passengers td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+        
+        /* Footer */
+        .footer { margin-top: 50px; border-top: 1px dashed #cbd5e1; padding-top: 20px; font-size: 10px; color: #94a3b8; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="pnr-box">
+            <div class="pnr-label">PNR NUMBER</div>
+            <div class="pnr-val">{{ booking.pnr_number }}</div>
+        </div>
+        <div class="rail-logo">RailConnect <span style="color:#f59e0b">e-Ticket</span></div>
+        <div style="font-size: 12px; color: #64748b; margin-top: 5px;">Journey cum Reservation Ticket</div>
+    </div>
+
+    <table class="grid">
+        <tr>
+            <td width="30%">
+                <div class="label">Train</div>
+                <div class="value">{{ booking.train_name }}</div>
+                <div style="font-size:12px;">({{ booking.train_number }})</div>
+            </td>
+            <td width="20%">
+                <div class="label">Date</div>
+                <div class="value">{{ booking.journey_date }}</div>
+            </td>
+            <td width="20%">
+                <div class="label">Class</div>
+                <div class="value">Sleeper (SL)</div>
+            </td>
+            <td width="30%" style="text-align: right;">
+                <div class="label">Booking Date</div>
+                <div class="value">{{ booking.booking_date }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <div style="background: #f8fafc; padding: 15px; border-radius: 5px; border: 1px solid #e2e8f0; margin-bottom: 30px;">
+        <table width="100%">
+            <tr>
+                <td>
+                    <div class="label">Departure</div>
+                    <div class="value" style="font-size: 18px;">{{ booking.departure_time }}</div>
+                    <div class="label" style="margin-top:5px;">Reporting: {{ details.reporting_time }}</div>
+                </td>
+                <td style="text-align: center; color: #94a3b8;">
+                    ------------ <b>{{ details.duration }}</b> ------------>
+                </td>
+                <td style="text-align: right;">
+                    <div class="label">Arrival</div>
+                    <div class="value" style="font-size: 18px;">{{ booking.arrival_time }}</div>
+                    <div class="label" style="margin-top:5px;">{{ details.arrival_date }}</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="label">PASSENGER DETAILS</div>
+    <table class="passengers">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>NAME</th>
+                <th>AGE / SEX</th>
+                <th>STATUS</th>
+                <th>COACH</th>
+                <th>SEAT</th>
+                <th>BERTH</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in passengers %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.age }} / {{ p.gender }}</td>
+                <td style="font-weight:bold; color: {{ '#10b981' if p.status == 'CNF' else '#f59e0b' }};">{{ p.status }}</td>
+                <td>{{ p.coach_name or '-' }}</td>
+                <td>{{ p.seat_number or '-' }}</td>
+                
+                <td>{{ p.berth_type or 'Waitlist' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <table width="100%" style="margin-top: 30px;">
+        <tr>
+            <td width="70%" valign="bottom">
+                <div class="label">Total Fare</div>
+                <div class="value" style="font-size: 24px; color: #0f172a;">₹ {{ "%.2f"|format(booking.total_fare) }}</div>
+                <div style="font-size: 10px; color: #64748b;">(Inclusive of GST)</div>
+            </td>
+            <td width="30%" align="right">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data={{ booking.pnr_number }}" width="100">
+            </td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        <p>Original ID proof required during travel. | Emergency Helpline: 139</p>
+        <p>Generated by RailConnect Systems &copy; 2025</p>
+    </div>
+</body>
+</html>

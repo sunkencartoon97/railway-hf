@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manage Coaches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Manage Coaches & Seats</h2>
+        
+        <div class="table-card" style="padding:20px; margin-bottom:20px;">
+            <form method="POST">
+                <select name="train_number" required>
+                    {% for t in trains %}
+                    <option value="{{ t.train_number }}">{{ t.train_name }} ({{ t.train_number }})</option>
+                    {% endfor %}
+                </select>
+                <input type="text" name="coach_name" placeholder="Name (e.g. S1, B1)" required>
+                <select name="coach_class">
+                    <option value="Sleeper">Sleeper</option>
+                    <option value="AC3">AC 3 Tier</option>
+                </select>
+                <input type="number" name="total_berths" value="72" required>
+                <button type="submit" class="btn-search">Add Coach</button>
+            </form>
+        </div>
+
+        <table class="train-table">
+            <thead>
+                <tr><th>Train</th><th>Coach</th><th>Class</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for c in coaches %}
+                <tr>
+                    <td>{{ c.train_name }}</td>
+                    <td>{{ c.coach_name }}</td>
+                    <td>{{ c.coach_class }}</td>
+                    <td>
+                        {% if c.seats_generated > 0 %}
+                            <span style="color:green;">✔ {{ c.seats_generated }} Seats Active</span>
+                        {% else %}
+                            <span style="color:orange;">⚠ No Seats</span>
+                            <a href="/admin/coaches/generate-seats/{{ c.coach_id }}" class="btn-book" style="font-size:0.8rem;">Generate</a>
+                        {% endif %}
+                    </td>
+                    <td><a href="/admin/coaches/delete/{{ c.coach_id }}" style="color:red;">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

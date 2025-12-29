@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | RailConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="justify-content: center; align-items: center;">
+    <div class="hero-bg-fixed"></div>
+
+    <div class="glass-panel" style="width: 100%; max-width: 400px; text-align: center;">
+        <div style="margin-bottom: 2rem;">
+            <i class="fas fa-train" style="font-size: 3rem; color: var(--primary);"></i>
+            <h2 style="margin-top: 1rem;">Welcome Back</h2>
+            <p style="color: var(--text-muted);">Sign in to access your journeys</p>
+        </div>
+
+        {% if error %}
+        <div style="background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fca5a5; padding: 10px; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/login" method="POST">
+            <div style="display: flex; background: rgba(0,0,0,0.3); border-radius: 50px; padding: 4px; margin-bottom: 1.5rem;">
+                <input type="radio" name="login_type" id="user" value="user" checked style="display:none;" onchange="toggleType(this)">
+                <label for="user" id="lbl-user" style="flex:1; padding: 8px; border-radius: 50px; cursor: pointer; background: var(--primary); color: white; transition: all 0.3s;">User</label>
+                
+                <input type="radio" name="login_type" id="admin" value="admin" style="display:none;" onchange="toggleType(this)">
+                <label for="admin" id="lbl-admin" style="flex:1; padding: 8px; border-radius: 50px; cursor: pointer; color: var(--text-muted); transition: all 0.3s;">Admin</label>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" class="input-field" placeholder="name@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" class="input-field" placeholder="••••••••" required>
+            </div>
+            
+            <div style="text-align: right; margin-top: -10px; margin-bottom: 20px;">
+                <a href="/forgot-password" style="color: var(--primary); font-size: 0.8rem; text-decoration: none;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Sign In <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                New to RailConnect? <a href="/register" style="color: var(--primary); text-decoration: none; font-weight: 600;">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleType(radio) {
+            const lblUser = document.getElementById('lbl-user');
+            const lblAdmin = document.getElementById('lbl-admin');
+            
+            if (radio.value === 'user') {
+                lblUser.style.background = 'var(--primary)';
+                lblUser.style.color = 'white';
+                lblAdmin.style.background = 'transparent';
+                lblAdmin.style.color = 'var(--text-muted)';
+            } else {
+                lblAdmin.style.background = 'var(--secondary)'; // Admin gets Orange/Gold
+                lblAdmin.style.color = 'black';
+                lblUser.style.background = 'transparent';
+                lblUser.style.color = 'var(--text-muted)';
+            }
+        }
+    </script>
+</body>
+</html>

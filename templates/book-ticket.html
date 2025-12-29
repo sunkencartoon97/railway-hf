@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Passenger Details | RailConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="hero-bg-fixed"></div>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-bolt" style="color:var(--secondary);"></i> RailConnect</div>
+        <div class="nav-links"><a href="/">Home</a></div>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="glass-panel">
+            <div style="border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem; margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem;">Passenger Manifest</h1>
+                <p style="color:var(--text-muted);">Secure checkout & reservation system</p>
+            </div>
+
+            <div style="margin-bottom: 2rem; text-align: center;">
+                <button type="button" id="toggle-seat-map" class="btn-secondary" style="width: 100%;">
+                    <i class="fas fa-th"></i> Select Seats on Map
+                </button>
+            </div>
+
+            <div id="visual-seat-map" class="seat-map-container" style="display: none;">
+                <h3 style="text-align: center; margin-bottom: 1rem;">Sleeper Coach S1</h3>
+                <div class="seat-legend">
+                    <div class="legend-item"><div class="dot" style="background: #334155;"></div> Available</div>
+                    <div class="legend-item"><div class="dot" style="background: var(--secondary);"></div> Selected</div>
+                    <div class="legend-item"><div class="dot" style="background: #1e293b; border:1px solid #475569;"></div> Booked</div>
+                </div>
+                <div id="coach-grid" class="coach-layout">
+                    <p style="text-align: center;"><i class="fas fa-spinner fa-spin"></i> Loading Map...</p>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button type="button" id="confirm-seats-btn" class="btn-primary" style="width: auto; padding: 0.5rem 2rem;">Confirm Selection</button>
+                </div>
+            </div>
+
+            <form id="booking-form">
+                <input type="hidden" id="train-number">
+                <input type="hidden" id="journey-date">
+                <div id="passenger-list" style="display: flex; flex-direction: column; gap: 1.5rem;"></div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="button" id="add-passenger-btn" class="btn-secondary"><i class="fas fa-plus"></i> Add Traveler</button>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: var(--radius-md); margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--glass-border);">
+                    <div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase;">Total Estimate</p>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--success); line-height: 1;">₹<span id="total-fare-display">0</span></div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="padding: 1rem 3rem;">Proceed to Payment <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/booking.js') }}?v=11"></script>
+</body>
+</html>

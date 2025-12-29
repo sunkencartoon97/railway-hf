@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Checkout | RailConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="hero-bg-fixed"></div>
+    
+    <div class="container" style="max-width: 500px; margin-top: 4rem;">
+        <div class="glass-panel" style="text-align: center; border-top: 4px solid var(--success);">
+            
+            <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--success);">
+                <i class="fas fa-fingerprint" style="font-size: 2.5rem; color: var(--success);"></i>
+            </div>
+            
+            <h2 style="margin-bottom: 0.5rem;">Secure Gateway</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Ref: <span id="pay-pnr" style="color:white; font-family: monospace;">LOADING</span></p>
+            
+            <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+                <p style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: var(--text-muted);">Total Amount</p>
+                <h1 style="font-size: 3rem; line-height: 1; color: white; text-shadow: 0 0 20px rgba(255,255,255,0.2);">
+                    ₹<span id="pay-amount">0</span>
+                </h1>
+            </div>
+
+            <form id="payment-form" style="text-align: left;">
+                <div class="input-group">
+                    <label>Card Number</label>
+                    <input type="text" class="input-field" placeholder="0000 0000 0000 0000" style="letter-spacing: 2px; font-family: monospace;">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="input-group"><label>Valid Thru</label><input type="text" class="input-field" placeholder="MM/YY"></div>
+                    <div class="input-group"><label>CVC</label><input type="password" class="input-field" placeholder="***"></div>
+                </div>
+                <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--success), #059669); margin-top: 1rem;">
+                    <i class="fas fa-lock"></i> Authenticate Payment
+                </button>
+            </form>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/payment.js') }}?v=7"></script>
+</body>
+</html>

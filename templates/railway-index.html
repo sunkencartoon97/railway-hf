@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailConnect | Premium Train Booking</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-train-subway" style="color:var(--secondary);"></i> RailConnect
+        </div>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            {% if session.get('user_id') %}
+                <a href="/manage-bookings">My Trips</a>
+                <a href="/pnr">PNR Status</a>
+                <a href="/logout" style="color:var(--danger); border: 1px solid var(--danger); padding: 5px 15px; border-radius: 5px;">Logout</a>
+            {% else %}
+                <a href="/pnr">Check PNR</a>
+                <a href="/login" class="btn-login-nav">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div style="position: relative; height: 90vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, #1e293b 0%, #020617 100%); overflow: hidden;">
+        
+        <div class="hero-bg-fixed"></div>
+        <div style="position: absolute; width: 100%; height: 100%; background: url('https://www.transparenttextures.com/patterns/stardust.png'); opacity: 0.1;"></div>
+
+        <div class="glass-panel" style="position: relative; z-index: 10; padding: 3rem; width: 100%; max-width: 900px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2.5rem; font-weight: 800; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Where is your next journey?
+                </h1>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">
+                    Powered by C++ High-Frequency Pathfinding
+                </p>
+            </div>
+
+            <form onsubmit="searchTrains(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
+                
+                <div class="input-group">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">From</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-map-marker-alt" style="position: absolute; left: 15px; top: 14px; color: var(--primary);"></i>
+                        <select id="from-station" class="input-field" style="padding-left: 2.5rem;" required>
+                            <option value="" disabled selected>Loading Stations...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">To</label>
+                    <div style="position: relative;">
+                        <i class="fas fa-location-arrow" style="position: absolute; left: 15px; top: 14px; color: var(--secondary);"></i>
+                        <select id="to-station" class="input-field" style="padding-left: 2.5rem;" required>
+                            <option value="" disabled selected>Loading Stations...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label style="color: #94a3b8; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Journey Date</label>
+                    <input type="date" id="journey-date" class="input-field" required>
+                </div>
+
+                <button type="submit" class="btn-primary" style="height: 50px; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;">
+                    Search <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: -5rem; position: relative; z-index: 20;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="glass-card" style="padding: 2rem; background: rgba(17, 24, 39, 0.9);">
+                <i class="fas fa-bolt" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Superfast Booking</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Experience zero-latency booking with our compiled C++ core engine.
+                </p>
+            </div>
+            <div class="glass-card" style="padding: 2rem; background: rgba(17, 24, 39, 0.9);">
+                <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--success); margin-bottom: 1rem;"></i>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Secure Payments</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Bank-grade security ensures your transactions are safe and encrypted.
+                </p>
+            </div>
+            <div class="glass-card" style="padding: 2rem; background: rgba(17, 24, 39, 0.9);">
+                <i class="fas fa-qrcode" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Instant e-Ticket</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Get verified PDF tickets with QR codes emailed to you instantly.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 4rem; margin-bottom: 4rem;">
+        <div class="glass-panel" style="padding: 0; overflow: hidden;">
+            <div style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; color: white;"><i class="fas fa-satellite-dish" style="color: var(--primary); margin-right: 10px;"></i> Live Network Coverage</h3>
+                <span style="font-size: 0.8rem; color: var(--success);">● Systems Operational</span>
+            </div>
+            <div style="height: 400px; width: 100%;">
+                <iframe src="/api/get_route_map" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #020617; padding: 4rem 2rem; border-top: 1px solid #1e293b; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: left; margin-bottom: 3rem;">
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">RailConnect</h4>
+                <p style="color: #64748b; font-size: 0.9rem;">India's fastest growing next-gen railway reservation system.</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Legal</h4>
+                <ul style="list-style: none; padding: 0; color: #64748b; font-size: 0.9rem; line-height: 2;">
+                    <li>Privacy Policy</li>
+                    <li>Terms of Service</li>
+                </ul>
+            </div>
+        </div>
+        <p style="color: #64748b; font-size: 0.8rem;">
+            &copy; 2025 RailConnect Systems. Engineered with C++ & Python.
+        </p>
+    </footer>
+</body>
+</html>

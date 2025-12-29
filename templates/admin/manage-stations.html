@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manage Stations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Manage Stations</h2>
+        
+        <div class="table-card" style="padding:20px; margin-bottom:20px;">
+            <h3 style="margin-bottom:15px; font-size:1.1rem;">Add New Station</h3>
+            <form method="POST" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+                <div class="input-group">
+                    <label>Code</label>
+                    <input type="text" name="station_code" placeholder="e.g. NDLS" required style="width:100px;">
+                </div>
+                <div class="input-group">
+                    <label>Station Name</label>
+                    <input type="text" name="station_name" placeholder="e.g. New Delhi" required>
+                </div>
+                <div class="input-group">
+                    <label>Latitude</label>
+                    <input type="text" name="latitude" placeholder="28.6139" required style="width:120px;">
+                </div>
+                <div class="input-group">
+                    <label>Longitude</label>
+                    <input type="text" name="longitude" placeholder="77.2090" required style="width:120px;">
+                </div>
+                <button type="submit" class="btn-search" style="height:45px;">Add</button>
+            </form>
+        </div>
+
+        <table class="train-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Location (Lat, Lon)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in stations %}
+                <tr>
+                    <td><strong>{{ s.station_code }}</strong></td>
+                    <td>{{ s.station_name }}</td>
+                    <td>{{ s.latitude }}, {{ s.longitude }}</td>
+                    <td>
+                        <a href="/admin/stations/edit/{{ s.station_code }}" style="color:blue; margin-right:10px;">Edit</a>
+                        <a href="/admin/stations/delete/{{ s.station_code }}" style="color:red;" onclick="return confirm('Delete this station?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

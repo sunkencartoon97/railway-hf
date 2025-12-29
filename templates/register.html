@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Create Account | RailConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="justify-content: center; align-items: center;">
+    <div class="hero-bg-fixed"></div>
+
+    <div class="glass-panel" style="width: 100%; max-width: 450px; text-align: center;">
+        <div style="margin-bottom: 2rem;">
+            <i class="fas fa-user-plus" style="font-size: 3rem; color: var(--success);"></i>
+            <h2 style="margin-top: 1rem;">Join RailConnect</h2>
+            <p style="color: var(--text-muted);">Start your premium travel experience</p>
+        </div>
+
+        <form id="register-form">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" class="input-field" placeholder="Traveler123" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" class="input-field" placeholder="name@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" class="input-field" placeholder="Min 6 chars" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--success), #059669);">
+                Create Account <i class="fas fa-check"></i>
+            </button>
+        </form>
+
+        <div id="error-msg" style="margin-top: 1rem; color: var(--danger); display: none;"></div>
+
+        <div style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Already have an account? <a href="/login" style="color: var(--success); text-decoration: none; font-weight: 600;">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

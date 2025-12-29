@@ -1,0 +1,365 @@
+/* ======================================================================
+   RAILCONNECT ULTRA-PREMIUM UI KIT
+   Theme: Cyberpunk Glass / Future Travel
+   Version: 4.0 (Final)
+======================================================================
+*/
+
+/* --- 1. FONTS & VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap'); /* For numbers */
+
+:root {
+    /* Palette - Deep Space & Neon */
+    --bg-deep: #030712;
+    --bg-panel: rgba(17, 24, 39, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.05);
+    
+    /* Accents */
+    --primary: #3b82f6;       /* Electric Blue */
+    --primary-glow: rgba(59, 130, 246, 0.5);
+    --secondary: #f59e0b;     /* Amber/Gold */
+    --secondary-glow: rgba(245, 158, 11, 0.4);
+    --success: #10b981;       /* Neon Green */
+    --danger: #ef4444;        /* Laser Red */
+    
+    /* Text */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Effects */
+    --blur-amt: 12px;
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    --shadow-float: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden; 
+}
+
+/* --- 2. CINEMATIC BACKGROUNDS --- */
+.hero-bg-fixed {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: 
+        linear-gradient(to bottom, rgba(3, 7, 18, 0.7), rgba(3, 7, 18, 0.9)),
+        url('https://images.unsplash.com/photo-1555529771-835f59e740e0?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* --- 3. GLASS NAVIGATION --- */
+.navbar {
+    background: rgba(3, 7, 18, 0.8);
+    backdrop-filter: blur(var(--blur-amt));
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.5px;
+}
+
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text-main); text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+.nav-links a.active::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px;
+    background: var(--primary); box-shadow: 0 0 10px var(--primary);
+}
+
+.btn-login-nav {
+    background: var(--glass-highlight);
+    border: 1px solid var(--glass-border);
+    color: white !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+.btn-login-nav:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+.admin-tag {
+    border: 1px solid var(--secondary);
+    color: var(--secondary) !important;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.admin-tag:hover { background: var(--secondary); color: black !important; box-shadow: 0 0 15px var(--secondary-glow); }
+
+/* --- 4. GLASS CARDS (THE CORE UI ELEMENT) --- */
+.glass-panel {
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-float);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+/* --- 5. FORMS & INPUTS --- */
+.input-group { margin-bottom: 1.5rem; position: relative; }
+.input-group label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.input-field {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    color: white;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    transition: var(--transition);
+}
+.input-field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    background: rgba(0, 0, 0, 0.5);
+}
+select.input-field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    background-size: 1.2rem;
+}
+
+/* --- 6. BUTTONS --- */
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), #2563eb);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+}
+.btn-secondary {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+/* --- 7. TRAIN CARD & LIST --- */
+.train-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: var(--transition);
+}
+.train-card:hover {
+    transform: scale(1.01);
+    border-color: var(--primary);
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+}
+.card-top {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 2fr 1.5fr;
+    align-items: center;
+    gap: 1rem;
+}
+.train-name { font-size: 1.3rem; font-weight: 700; color: white; }
+.train-num { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 0.9rem; background: rgba(59, 130, 246, 0.1); padding: 2px 8px; border-radius: 4px; }
+
+.timeline { display: flex; align-items: center; justify-content: center; gap: 15px; text-align: center; }
+.time { font-size: 1.6rem; font-weight: 700; color: white; line-height: 1; }
+.city { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-top: 5px; }
+.connector { flex-grow: 1; height: 2px; background: var(--glass-border); position: relative; min-width: 50px; }
+.connector::after { content: '✈'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(90deg); font-size: 0.8rem; color: var(--text-muted); } 
+
+.price-area { text-align: right; }
+.price { font-size: 2rem; font-weight: 800; color: var(--success); text-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+.price sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
+
+.card-footer {
+    background: rgba(0,0,0,0.3);
+    padding: 0.8rem 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- 8. TICKET & PNR STYLES --- */
+.ticket-paper {
+    background: #ffffff;
+    color: #1e293b;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+.ticket-header {
+    background: #0f172a;
+    color: white;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--secondary);
+}
+.ticket-body { padding: 2rem; }
+.data-row { display: flex; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px dashed #cbd5e1; }
+.data-label { font-size: 0.75rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px; font-weight: 600; }
+.data-value { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+
+.status-tag { padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+.st-cnf { background: #dcfce7; color: #166534; }
+.st-rac { background: #e0f2fe; color: #075985; }
+.st-wl { background: #fef9c3; color: #854d0e; }
+.st-can { background: #fee2e2; color: #991b1b; }
+
+/* --- 9. UTILITIES --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem; flex: 1; }
+.text-center { text-align: center; }
+.mb-4 { margin-bottom: 1rem; }
+.text-gradient { background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* --- VISUAL SEAT SELECTOR STYLES --- */
+.seat-map-container {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+}
+
+.coach-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px 0;
+    overflow-x: auto;
+}
+
+.compartment {
+    display: grid;
+    grid-template-columns: repeat(3, 50px) 30px 50px; /* 3 main berths, aisle, side berth */
+    grid-template-rows: 50px 50px; /* Lower/Middle, Upper/Side */
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 8px;
+}
+
+.seat {
+    width: 50px;
+    height: 50px;
+    background: #334155;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.seat small { font-size: 0.6rem; opacity: 0.7; }
+
+/* Seat States */
+.seat.available:hover { background: var(--primary); transform: scale(1.1); }
+.seat.selected { background: var(--secondary); color: black; border-color: white; box-shadow: 0 0 10px var(--secondary); }
+.seat.booked { background: #1e293b; color: #475569; cursor: not-allowed; border: 1px solid #334155; }
+.seat.booked:hover { transform: none; }
+
+/* Specific Seat Positioning in Grid */
+.berth-Lower { grid-column: 1; grid-row: 2; }
+.berth-Middle { grid-column: 2; grid-row: 2; }
+.berth-Upper { grid-column: 3; grid-row: 2; }
+.berth-Side_Lower { grid-column: 5; grid-row: 2; }
+.berth-Side_Upper { grid-column: 5; grid-row: 1; }
+
+/* Legend */
+.seat-legend { display: flex; gap: 20px; justify-content: center; margin-bottom: 1rem; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-muted); }
+.dot { width: 12px; height: 12px; border-radius: 50%; }

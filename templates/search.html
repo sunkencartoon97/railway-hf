@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Train - RailConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-train-subway"></i> RailConnect</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/search" class="active">Search</a>
+            <a href="/manage-bookings">My Bookings</a>
+            
+            {% if session.get('is_admin') %}
+                <a href="/admin/dashboard" class="admin-badge"><i class="fas fa-crown"></i> Admin</a>
+            {% endif %}
+
+            {% if session.get('user_id') %}
+                <a href="/logout" class="btn-login">Logout</a>
+            {% else %}
+                <a href="/login" class="btn-login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Card -->
+        <div class="page-header">
+            <div>
+                <h1 id="search-criteria">Loading Journey...</h1>
+                <p>Showing fastest routes calculated by our C++ core.</p>
+            </div>
+            <a href="/" class="btn-secondary"><i class="fas fa-pen"></i> Modify Search</a>
+        </div>
+
+        <!-- Map Card -->
+        <div class="map-section">
+            <div id="map-container" class="map-frame">
+                <div style="height:100%; display:flex; justify-content:center; align-items:center; color:var(--color-text-secondary);">
+                    <p><i class="fas fa-spinner fa-spin"></i> Loading Route Visualization...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <h3 class="results-label">Available Trains</h3>
+        <div id="train-results-area">
+            <!-- JS will inject .train-card elements here -->
+            <div class="glass-card" style="padding: 4rem; text-align: center; color: var(--color-text-secondary);">
+                <i class="fas fa-spinner fa-spin fa-2x"></i>
+                <p style="margin-top: 1rem;">Searching inventory...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 RailConnect Systems. All Rights Reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/search.js') }}?v=6"></script>
+</body>
+</html>

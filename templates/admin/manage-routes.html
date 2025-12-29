@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manage Routes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Manage Routes</h2>
+        
+        <div class="table-card" style="padding:20px; margin-bottom:20px;">
+            <h3 style="margin-bottom:15px; font-size:1.1rem;">Add New Route</h3>
+            <form method="POST" style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+                <div class="input-group">
+                    <label>Start Station</label>
+                    <input type="text" name="start_station" placeholder="Code (e.g. DEL)" required style="width:120px;">
+                </div>
+                <div class="input-group">
+                    <label>End Station</label>
+                    <input type="text" name="end_station" placeholder="Code (e.g. AGR)" required style="width:120px;">
+                </div>
+                <div class="input-group">
+                    <label>Distance (KM)</label>
+                    <input type="number" name="distance" placeholder="200" required style="width:100px;">
+                </div>
+                <div class="input-group">
+                    <label>Departure</label>
+                    <input type="time" name="departure_time" required>
+                </div>
+                <div class="input-group">
+                    <label>Arrival</label>
+                    <input type="time" name="arrival_time" required>
+                </div>
+                <button type="submit" class="btn-search" style="height:45px;">Add</button>
+            </form>
+        </div>
+
+        <table class="train-table">
+            <thead>
+                <tr>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Distance</th>
+                    <th>Schedule</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in routes %}
+                <tr>
+                    <td><strong>{{ r.start_station_code }}</strong></td>
+                    <td><strong>{{ r.end_station_code }}</strong></td>
+                    <td>{{ r.distance_km }} km</td>
+                    <td>{{ r.departure_time }} - {{ r.arrival_time }}</td>
+                    <td>
+                        <a href="/admin/routes/edit/{{ r.route_id }}" style="color:blue; margin-right:10px;">Edit</a>
+                        <a href="/admin/routes/delete/{{ r.route_id }}" style="color:red;" onclick="return confirm('Delete route?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

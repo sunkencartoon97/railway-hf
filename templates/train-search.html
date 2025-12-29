@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Train | RailConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/railway-styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="hero-bg-fixed"></div>
+
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-bolt" style="color:var(--secondary);"></i> RailConnect</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/search" class="active">Book Trip</a>
+            <a href="/manage-bookings">My Trips</a>
+            {% if session.get('is_admin') %} <a href="/admin/dashboard" class="admin-tag">ADMIN</a> {% endif %}
+            {% if session.get('user_id') %} <a href="/logout" class="btn-login-nav">Logout</a> {% else %} <a href="/login" class="btn-login-nav">Login</a> {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Block -->
+        <div class="glass-panel" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2rem;">
+            <div>
+                <h1 id="search-criteria" style="font-size: 1.8rem; font-weight:700;">Searching Database...</h1>
+                <p style="color:var(--text-muted);">AI-Optimized routes fetched via C++ Core Logic</p>
+            </div>
+            <a href="/" class="btn-secondary"><i class="fas fa-pen"></i> Modify</a>
+        </div>
+
+        <!-- Map Block -->
+        <div class="glass-panel" style="padding: 0; height: 400px; margin-bottom: 2rem; position: relative;">
+            <div id="map-container" style="width: 100%; height: 100%; border-radius: var(--radius-lg);">
+                <div style="height:100%; display:flex; align-items:center; justify-content:center; color:var(--text-muted);">
+                    <i class="fas fa-satellite-dish fa-spin" style="margin-right:10px;"></i> Establishing Satellite Link...
+                </div>
+            </div>
+            <div style="position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.7); padding:10px 20px; border-radius:50px; backdrop-filter:blur(4px); border:1px solid var(--glass-border); font-size:0.8rem;">
+                <i class="fas fa-circle" style="color:var(--primary); font-size:0.6rem;"></i> Live Network View
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <h3 style="margin-bottom: 1.5rem; font-size: 1.2rem; letter-spacing: 1px; text-transform:uppercase; color:var(--text-muted);">Available Connections</h3>
+        
+        <div id="train-results-area">
+            <!-- JS Injects cards here -->
+            <div class="glass-panel" style="text-align:center; padding: 4rem;">
+                <i class="fas fa-circle-notch fa-spin" style="font-size: 3rem; color:var(--primary); margin-bottom: 1rem;"></i>
+                <p>Querying Neural Network...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/search.js') }}?v=7"></script>
+</body>
+</html>
